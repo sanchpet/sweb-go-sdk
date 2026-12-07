@@ -5,7 +5,7 @@
 
 ### ⚠ BREAKING CHANGES
 
-* **vps:** VPS.DatacenterID is now flex.Int instead of string.
+* **vps:** VPS.DatacenterID (was string) and VPS.DiskGB (was int) are now flex.Int.
 
 ### Bug Fixes
 
