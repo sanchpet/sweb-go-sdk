@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.19.0](https://github.com/sanchpet/sweb-go-sdk/compare/v0.18.1...v0.19.0) (2026-12-07)
+
+
+### ⚠ BREAKING CHANGES
+
+* **vps:** VPS.DatacenterID is now flex.Int instead of string.
+
+### Bug Fixes
+
+* **vps:** decode datacenter_id and diskGb as flex.Int ([#121](https://github.com/sanchpet/sweb-go-sdk/issues/121)) ([19d63e2](https://github.com/sanchpet/sweb-go-sdk/commit/19d63e2cf1859d11ed3c0703aefd5c2415d1827b))
+
 ## [0.18.1](https://github.com/sanchpet/sweb-go-sdk/compare/v0.18.0...v0.18.1) (2026-11-12)
 
 
