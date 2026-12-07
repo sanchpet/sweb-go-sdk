@@ -597,6 +597,24 @@ func TestList(t *testing.T) {
 	}
 }
 
+func TestListDatacenterID(t *testing.T) {
+	// Live index switched datacenter_id from "1" to 1; both forms must decode.
+	for name, raw := range map[string]string{"number": `1`, "string": `"1"`} {
+		t.Run(name, func(t *testing.T) {
+			s := serve(t, func(w http.ResponseWriter, _ *http.Request) {
+				_, _ = w.Write([]byte(`{"jsonrpc":"2.0","result":[{"datacenter_id":` + raw + `}]}`))
+			})
+			list, err := s.List(context.Background())
+			if err != nil {
+				t.Fatalf("List: %v", err)
+			}
+			if len(list) != 1 || list[0].DatacenterID != 1 {
+				t.Errorf("datacenter_id = %+v, want 1", list)
+			}
+		})
+	}
+}
+
 func TestAvailableConfig(t *testing.T) {
 	s := fixtureServer(t, "available_config.json")
 
