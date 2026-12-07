@@ -96,10 +96,11 @@ type VPS struct {
 
 	// Not part of the documented index response — present in an earlier recorded
 	// response and still consumed by the Terraform provider's computed mapping
-	// (disk size, datacenter id). Kept until the provider reconcile (variant B);
-	// index does not populate these, so they decode to zero here.
-	DiskGB         int         `json:"diskGb"`
-	DatacenterID   string      `json:"datacenter_id"`
+	// (disk size, datacenter id). Kept until the provider reconcile (variant B).
+	// Live index now populates diskGb and datacenter_id, the latter as a bare
+	// number (was a string).
+	DiskGB         flex.Int    `json:"diskGb"`
+	DatacenterID   flex.Int    `json:"datacenter_id"`
 	PasswordAccess bool        `json:"password_access"`
 	SSHKeys        []SSHKeyRef `json:"ssh_keys"`
 	Features       Features    `json:"features"`
