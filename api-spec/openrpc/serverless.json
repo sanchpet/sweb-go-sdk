@@ -1,0 +1,1472 @@
+{
+  "components": {
+    "contentDescriptors": {
+      "resultCreateApp": {
+        "description": "ID созданного приложения",
+        "name": "resultCreateApp",
+        "schema": {
+          "type": "integer"
+        }
+      },
+      "resultDownloadLogs": {
+        "description": "'mimetype' string MIME-тип файла\n\n'metadata' array Дополнительные данные\n\n'content' string Содержимое файла в base64\n\n'name' string Имя файла",
+        "name": "resultDownloadLogs",
+        "schema": {
+          "type": "object"
+        }
+      },
+      "resultGetApp": {
+        "description": "'id' int ID приложения\n\n'accountId' int ID подключенного Git-аккаунта\n\n'repoUrl' string Ссылка на репозиторий\n\n'branch' string Имя ветки\n\n'commitHash' string Хеш последнего коммита\n\n'type' string Платформа\n\n'version' string Версия платформы\n\n'buildCmd' string|null Команда сборки\n\n'runCmd' string|null Команда запуска\n\n'buildDir' string|null Директория сборки\n\n'projectDir' string|null Директория проекта\n\n'env' array Переменные окружения:\n\n'name' string Имя переменной\n\n'value' string Значение переменной\n\n'name' string Имя приложения\n\n'domain' string Домен приложения\n\n'status' string Статус услуги (active, suspended, blocked)\n\n'app_status' string Статус приложения\n\n'stop_reason' string|null Причина остановки\n\n'is_running' bool Приложение работает\n\n'scale_to_zero' bool Режим Scale to Zero\n\n'min_replicas' int Минимальное количество реплик\n\n'max_replicas' int Максимальное количество реплик\n\n'price_per_hour' float Стоимость в час\n\n'deletion_date' string|null Дата удаления заблокированного приложения",
+        "name": "resultGetApp",
+        "schema": {
+          "type": "object"
+        }
+      },
+      "resultGetAppLogs": {
+        "description": "'logs' array Массив строк лога приложения\n\n'last_restart_time' string|null Дата последнего перезапуска",
+        "name": "resultGetAppLogs",
+        "schema": {
+          "type": "object"
+        }
+      },
+      "resultGetApps": {
+        "description": "Массив приложений, каждое приложение содержит массив значений:\n\n'id' int ID приложения\n\n'name' string Имя приложения\n\n'domain' string Домен приложения\n\n'status' string Статус услуги (active, suspended, blocked)\n\n'app_status' string Статус приложения (building, build_completed, build_error, starting, start_error, started, stopping, stopped, deleting, delete_error, deleted, blocked, error)\n\n'stop_reason' string|null Причина остановки (manual, stopped_by_user, not_enough_money)\n\n'is_running' bool Приложение работает\n\n'scale_to_zero' bool Режим Scale to Zero\n\n'min_replicas' int Минимальное количество реплик\n\n'max_replicas' int Максимальное количество реплик\n\n'price_per_hour' float Стоимость в час\n\n'deletion_date' string|null Дата удаления заблокированного приложения",
+        "name": "resultGetApps",
+        "schema": {
+          "type": "array"
+        }
+      },
+      "resultGetAuthUrls": {
+        "description": "'github' string Ссылка для авторизации в GitHub\n\n'gitlab' string Ссылка для авторизации в GitLab",
+        "name": "resultGetAuthUrls",
+        "schema": {
+          "type": "object"
+        }
+      },
+      "resultGetAvailablePlatforms": {
+        "description": "Массив платформ, каждая платформа содержит массив значений:\n\n'type' string Тип платформы, передается в createApp\n\n'label' string Название платформы\n\n'icon' string Ссылка на иконку\n\n'versions' array Версии платформы:\n\n'value' string Версия, передается в createApp\n\n'label' string Название версии",
+        "name": "resultGetAvailablePlatforms",
+        "schema": {
+          "type": "array"
+        }
+      },
+      "resultGetBranches": {
+        "description": "Массив имен веток репозитория",
+        "name": "resultGetBranches",
+        "schema": {
+          "type": "array"
+        }
+      },
+      "resultGetBuildLogs": {
+        "description": "'logs' array Массив строк лога сборки",
+        "name": "resultGetBuildLogs",
+        "schema": {
+          "type": "object"
+        }
+      },
+      "resultGetBuilds": {
+        "description": "Массив сборок, каждая сборка содержит массив значений:\n\n'id' int ID сборки\n\n'commit' string Хеш коммита\n\n'description' string Описание коммита\n\n'status' string Статус сборки (success, error)\n\n'date' string Дата сборки",
+        "name": "resultGetBuilds",
+        "schema": {
+          "type": "array"
+        }
+      },
+      "resultGetCommits": {
+        "description": "Массив коммитов, каждый коммит содержит массив значений:\n\n'commit' string Полный хеш коммита\n\n'short_commit' string Короткий хеш коммита\n\n'description' string Описание коммита\n\n'date' string Дата коммита",
+        "name": "resultGetCommits",
+        "schema": {
+          "type": "array"
+        }
+      },
+      "resultGetConnectedAccounts": {
+        "description": "Массив аккаунтов, каждый аккаунт содержит массив значений:\n\n'id' int ID подключенного аккаунта\n\n'provider' string Git-провайдер (github / gitlab)\n\n'login' string Логин в Git-провайдере\n\n'status' string Статус аккаунта (active - доступ активен, revoked - доступ отозван)\n\n'apps' array Приложения аккаунта:\n\n'id' int ID приложения\n\n'name' string Имя приложения",
+        "name": "resultGetConnectedAccounts",
+        "schema": {
+          "type": "array"
+        }
+      },
+      "resultGetRepositories": {
+        "description": "Массив репозиториев, каждый репозиторий содержит массив значений:\n\n'name' string Название репозитория\n\n'url' string Ссылка на репозиторий",
+        "name": "resultGetRepositories",
+        "schema": {
+          "type": "array"
+        }
+      },
+      "resultInt": {
+        "description": "1 - при успешном выполнении операции",
+        "name": "resultInt",
+        "schema": {
+          "type": "integer"
+        }
+      }
+    },
+    "examples": {
+      "arrayEnv": {
+        "description": "Переменные окружения",
+        "name": "env",
+        "summary": "env",
+        "value": [
+          {
+            "name": "NODE_ENV",
+            "value": "production"
+          },
+          {
+            "name": "API_URL",
+            "value": "https://api.example.com"
+          }
+        ]
+      },
+      "boolScaleToZero": {
+        "description": "Режим Scale to Zero",
+        "name": "scaleToZero",
+        "summary": "scaleToZero",
+        "value": false
+      },
+      "intAccountId": {
+        "description": "ID подключенного Git-аккаунта",
+        "name": "accountId",
+        "summary": "accountId",
+        "value": 2
+      },
+      "intBuildId": {
+        "description": "ID сборки",
+        "name": "buildId",
+        "summary": "buildId",
+        "value": 999999
+      },
+      "intLinesCount": {
+        "description": "Количество строк логов",
+        "name": "linesCount",
+        "summary": "linesCount",
+        "value": 1000
+      },
+      "intMaxReplicas": {
+        "description": "Максимальное количество реплик",
+        "name": "maxReplicas",
+        "summary": "maxReplicas",
+        "value": 4
+      },
+      "intMinReplicas": {
+        "description": "Минимальное количество реплик",
+        "name": "minReplicas",
+        "summary": "minReplicas",
+        "value": 1
+      },
+      "intProjectId": {
+        "description": "ID приложения",
+        "name": "projectId",
+        "summary": "projectId",
+        "value": 1
+      },
+      "resultCreateApp": {
+        "description": "ID созданного приложения",
+        "name": "resultCreateApp",
+        "summary": "создание приложения",
+        "value": 1
+      },
+      "resultDownloadAppLogs": {
+        "description": "'mimetype' string MIME-тип файла\n\n'metadata' array Дополнительные данные\n\n'content' string Содержимое файла в base64\n\n'name' string Имя файла",
+        "name": "resultDownloadAppLogs",
+        "summary": "файл с логами приложения",
+        "value": {
+          "content": "WzIwMjYtMTEtMThUMTA6MTI6MDFaXSBJTkZPIFNlcnZlciBzdGFydGVkCg==",
+          "metadata": [],
+          "mimetype": "text/plain;base64",
+          "name": "test-app_runtime-logs_2026-11-18_10-15.txt"
+        }
+      },
+      "resultDownloadBuildLogs": {
+        "description": "'mimetype' string MIME-тип файла\n\n'metadata' array Дополнительные данные\n\n'content' string Содержимое файла в base64\n\n'name' string Имя файла",
+        "name": "resultDownloadBuildLogs",
+        "summary": "файл с логами сборки",
+        "value": {
+          "content": "WzEzOjA5OjQ3XSBTVEVQIDEvMTI6IEZST00gbm9kZToyMi1zbGltCg==",
+          "metadata": [],
+          "mimetype": "text/plain;base64",
+          "name": "test-app_commit-a1b2c3d_2026-11-18.txt"
+        }
+      },
+      "resultGetApp": {
+        "description": "'id' int ID приложения\n\n'accountId' int ID подключенного Git-аккаунта\n\n'repoUrl' string Ссылка на репозиторий\n\n'branch' string Имя ветки\n\n'commitHash' string Хеш последнего коммита\n\n'type' string Платформа\n\n'version' string Версия платформы\n\n'env' array Переменные окружения\n\n'name' string Имя приложения\n\n'domain' string Домен приложения\n\n'status' string Статус услуги\n\n'app_status' string Статус приложения\n\n'is_running' bool Приложение работает",
+        "name": "resultGetApp",
+        "summary": "информация о приложении",
+        "value": {
+          "accountId": 2,
+          "app_status": "started",
+          "branch": "main",
+          "buildCmd": "npm install",
+          "buildDir": "dist",
+          "commitHash": "a1b2c3d4e5f6789012345678901234567890abcd",
+          "deletion_date": null,
+          "domain": "https://test-app-lsevkoh248.sl.sweb.ru",
+          "env": [
+            {
+              "name": "NODE_ENV",
+              "value": "production"
+            }
+          ],
+          "id": 1,
+          "is_running": true,
+          "max_replicas": 4,
+          "min_replicas": 1,
+          "name": "test-app",
+          "price_per_hour": 0.28,
+          "projectDir": "app",
+          "repoUrl": "https://github.com/account_1/test-app",
+          "runCmd": "npm start",
+          "scale_to_zero": false,
+          "status": "active",
+          "stop_reason": null,
+          "type": "nodejs",
+          "version": "22.15.1"
+        }
+      },
+      "resultGetAppLogs": {
+        "description": "'logs' array Массив строк лога приложения\n\n'last_restart_time' string|null Дата последнего перезапуска",
+        "name": "resultGetAppLogs",
+        "summary": "логи приложения",
+        "value": {
+          "last_restart_time": "18.11.2026, 10:11:58",
+          "logs": [
+            "[2026-11-18T10:12:01Z] INFO Server started on port 3000",
+            "[2026-11-18T10:12:11Z] GET /api/user/profile 200 48ms",
+            "[2026-11-18T10:12:31Z] ERROR Failed to fetch analytics data: timeout"
+          ]
+        }
+      },
+      "resultGetApps": {
+        "description": "'id' int ID приложения\n\n'name' string Имя приложения\n\n'domain' string Домен приложения\n\n'status' string Статус услуги\n\n'app_status' string Статус приложения\n\n'stop_reason' string|null Причина остановки\n\n'is_running' bool Приложение работает\n\n'scale_to_zero' bool Режим Scale to Zero\n\n'min_replicas' int Минимальное количество реплик\n\n'max_replicas' int Максимальное количество реплик\n\n'price_per_hour' float Стоимость в час\n\n'deletion_date' string|null Дата удаления заблокированного приложения",
+        "name": "resultGetApps",
+        "summary": "список приложений",
+        "value": [
+          {
+            "app_status": "started",
+            "deletion_date": null,
+            "domain": "https://test-app-lsevkoh248.sl.sweb.ru",
+            "id": 1,
+            "is_running": true,
+            "max_replicas": 4,
+            "min_replicas": 1,
+            "name": "test-app",
+            "price_per_hour": 0.28,
+            "scale_to_zero": false,
+            "status": "active",
+            "stop_reason": null
+          },
+          {
+            "app_status": "stopped",
+            "deletion_date": "25.12.2026",
+            "domain": "https://test-api-lsevkoh248.sl.sweb.ru",
+            "id": 2,
+            "is_running": false,
+            "max_replicas": 2,
+            "min_replicas": 0,
+            "name": "test-api",
+            "price_per_hour": 0,
+            "scale_to_zero": true,
+            "status": "suspended",
+            "stop_reason": "not_enough_money"
+          }
+        ]
+      },
+      "resultGetAuthUrls": {
+        "description": "'github' string Ссылка для авторизации в GitHub\n\n'gitlab' string Ссылка для авторизации в GitLab",
+        "name": "resultGetAuthUrls",
+        "summary": "ссылки для авторизации",
+        "value": {
+          "github": "https://github.com/login/oauth/authorize?client_id=Iv1.0123456789abcdef\u0026state=1f0c2a5b7d9e4f6a8b0c2d4e6f8a0b1c",
+          "gitlab": "https://gitlab.com/oauth/authorize?client_id=52e63e564d7dfdbdbf308a4c80a24b3fde8a61c1f1c9cce964f688f8f52b3a3b\u0026redirect_uri=https%3A%2F%2Fsweb.ru%2Fgitlab%2Fauth%2F\u0026response_type=code\u0026scope=api+read_user+openid\u0026state=8d1b3c5a7e9f0a2b4c6d8e0f1a3b5c7d"
+        }
+      },
+      "resultGetAvailablePlatforms": {
+        "description": "'type' string Тип платформы\n\n'label' string Название платформы\n\n'icon' string Ссылка на иконку\n\n'versions' array Версии платформы",
+        "name": "resultGetAvailablePlatforms",
+        "summary": "доступные платформы",
+        "value": [
+          {
+            "icon": "https://s.sweb.ru/img/icons/static-html.webp",
+            "label": "Static",
+            "type": "static",
+            "versions": []
+          },
+          {
+            "icon": "https://s.sweb.ru/img/icons/nodejs.webp",
+            "label": "Node.js",
+            "type": "nodejs",
+            "versions": [
+              {
+                "label": "Node.js 22",
+                "value": "22.15.1"
+              },
+              {
+                "label": "Node.js 20",
+                "value": "20.19.2"
+              }
+            ]
+          }
+        ]
+      },
+      "resultGetBranches": {
+        "description": "Массив имен веток репозитория",
+        "name": "resultGetBranches",
+        "summary": "список веток",
+        "value": [
+          "main",
+          "master",
+          "dev"
+        ]
+      },
+      "resultGetBuildLogs": {
+        "description": "'logs' array Массив строк лога сборки",
+        "name": "resultGetBuildLogs",
+        "summary": "логи сборки",
+        "value": {
+          "logs": [
+            "[13:09:47] [build_push_cleanup] STEP 1/12: FROM docker.io/library/node:22-slim",
+            "[13:09:48] [build_push_cleanup] STEP 6/12: COPY . .",
+            "[13:09:53] [build_push_cleanup] Successfully tagged localhost/test-app:latest"
+          ]
+        }
+      },
+      "resultGetBuilds": {
+        "description": "'id' int ID сборки\n\n'commit' string Хеш коммита\n\n'description' string Описание коммита\n\n'status' string Статус сборки\n\n'date' string Дата сборки",
+        "name": "resultGetBuilds",
+        "summary": "история сборок",
+        "value": [
+          {
+            "commit": "a1b2c3d",
+            "date": "18.11.2026, 12:10",
+            "description": "Fix docker build",
+            "id": 999999,
+            "status": "success"
+          },
+          {
+            "commit": "d3c2b1a",
+            "date": "17.11.2026, 09:42",
+            "description": "Initial commit",
+            "id": 999998,
+            "status": "error"
+          }
+        ]
+      },
+      "resultGetCommits": {
+        "description": "'commit' string Полный хеш коммита\n\n'short_commit' string Короткий хеш коммита\n\n'description' string Описание коммита\n\n'date' string Дата коммита",
+        "name": "resultGetCommits",
+        "summary": "список коммитов",
+        "value": [
+          {
+            "commit": "a1b2c3d4e5f6789012345678901234567890abcd",
+            "date": "18.11.2026, 12:10",
+            "description": "Fix docker build",
+            "short_commit": "a1b2c3d"
+          },
+          {
+            "commit": "d3c2b1a4f5e6789012345678901234567890dcba",
+            "date": "17.11.2026, 09:42",
+            "description": "Initial commit",
+            "short_commit": "d3c2b1a"
+          }
+        ]
+      },
+      "resultGetConnectedAccounts": {
+        "description": "'id' int ID аккаунта\n\n'provider' string Git-провайдер\n\n'login' string Логин\n\n'status' string Статус аккаунта\n\n'apps' array Приложения аккаунта",
+        "name": "resultGetConnectedAccounts",
+        "summary": "подключенные Git-аккаунты",
+        "value": [
+          {
+            "apps": [
+              {
+                "id": 1,
+                "name": "test-app"
+              }
+            ],
+            "id": 1,
+            "login": "account_1",
+            "provider": "github",
+            "status": "active"
+          },
+          {
+            "apps": [],
+            "id": 2,
+            "login": "account_2",
+            "provider": "gitlab",
+            "status": "revoked"
+          }
+        ]
+      },
+      "resultGetRepositories": {
+        "description": "'name' string Название репозитория\n\n'url' string Ссылка на репозиторий",
+        "name": "resultGetRepositories",
+        "summary": "список репозиториев",
+        "value": [
+          {
+            "name": "test-app",
+            "url": "https://github.com/account_1/test-app"
+          },
+          {
+            "name": "test-api",
+            "url": "https://github.com/account_1/test-api"
+          }
+        ]
+      },
+      "resultIntegerOne": {
+        "description": "ответ при успешно выполненной операции",
+        "name": "one",
+        "summary": "успех",
+        "value": 1
+      },
+      "stringAppName": {
+        "description": "Имя приложения",
+        "name": "name",
+        "summary": "name",
+        "value": "test-app"
+      },
+      "stringBranch": {
+        "description": "Имя ветки",
+        "name": "branch",
+        "summary": "branch",
+        "value": "main"
+      },
+      "stringBuildCmd": {
+        "description": "Команда сборки",
+        "name": "buildCmd",
+        "summary": "buildCmd",
+        "value": "npm install"
+      },
+      "stringBuildDir": {
+        "description": "Директория сборки",
+        "name": "buildDir",
+        "summary": "buildDir",
+        "value": "dist"
+      },
+      "stringCommitHash": {
+        "description": "Хеш коммита",
+        "name": "commitHash",
+        "summary": "commitHash",
+        "value": "a1b2c3d4e5f6789012345678901234567890abcd"
+      },
+      "stringOrigin": {
+        "description": "Адрес страницы, на которую пользователь вернется после авторизации",
+        "name": "origin",
+        "summary": "origin",
+        "value": "https://cp.sweb.ru/serverless/apps/create"
+      },
+      "stringProjectDir": {
+        "description": "Директория проекта в репозитории",
+        "name": "projectDir",
+        "summary": "projectDir",
+        "value": "app"
+      },
+      "stringRepoUrl": {
+        "description": "Ссылка на репозиторий",
+        "name": "repoUrl",
+        "summary": "repoUrl",
+        "value": "https://github.com/account_1/test-app"
+      },
+      "stringRunCmd": {
+        "description": "Команда запуска",
+        "name": "runCmd",
+        "summary": "runCmd",
+        "value": "npm start"
+      },
+      "stringType": {
+        "description": "Платформа (тип приложения)",
+        "name": "type",
+        "summary": "type",
+        "value": "nodejs"
+      },
+      "stringVersion": {
+        "description": "Версия платформы",
+        "name": "version",
+        "summary": "version",
+        "value": "22.15.1"
+      }
+    },
+    "schemas": {
+      "Array": {
+        "type": "array"
+      },
+      "Boolean": {
+        "type": "boolean"
+      },
+      "Integer": {
+        "type": "integer"
+      },
+      "Object": {
+        "type": "object"
+      },
+      "String": {
+        "type": "string"
+      }
+    }
+  },
+  "info": {
+    "description": "Документация по API Spaceweb",
+    "title": "API Spaceweb",
+    "version": "1.232"
+  },
+  "methods": [
+    {
+      "description": "Получение ссылок для OAuth-авторизации в Git-провайдерах",
+      "examples": [
+        {
+          "name": "exampleGetAuthUrls",
+          "params": [
+            {
+              "$ref": "#/components/examples/stringOrigin"
+            }
+          ],
+          "result": {
+            "$ref": "#/components/examples/resultGetAuthUrls"
+          }
+        }
+      ],
+      "links": [],
+      "name": "getAuthUrls",
+      "params": [
+        {
+          "description": "Адрес страницы, на которую пользователь вернется после авторизации",
+          "name": "origin",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultGetAuthUrls"
+      }
+    },
+    {
+      "description": "Получение списка подключенных Git-аккаунтов",
+      "examples": [
+        {
+          "name": "exampleGetConnectedAccounts",
+          "params": [],
+          "result": {
+            "$ref": "#/components/examples/resultGetConnectedAccounts"
+          }
+        }
+      ],
+      "links": [],
+      "name": "getConnectedAccounts",
+      "params": [],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultGetConnectedAccounts"
+      }
+    },
+    {
+      "description": "Получение списка репозиториев подключенного Git-аккаунта",
+      "examples": [
+        {
+          "name": "exampleGetRepositories",
+          "params": [
+            {
+              "$ref": "#/components/examples/intAccountId"
+            }
+          ],
+          "result": {
+            "$ref": "#/components/examples/resultGetRepositories"
+          }
+        }
+      ],
+      "links": [],
+      "name": "getRepositories",
+      "params": [
+        {
+          "description": "ID подключенного Git-аккаунта",
+          "name": "accountId",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultGetRepositories"
+      }
+    },
+    {
+      "description": "Получение списка веток репозитория",
+      "examples": [
+        {
+          "name": "exampleGetBranches",
+          "params": [
+            {
+              "$ref": "#/components/examples/intAccountId"
+            },
+            {
+              "$ref": "#/components/examples/stringRepoUrl"
+            }
+          ],
+          "result": {
+            "$ref": "#/components/examples/resultGetBranches"
+          }
+        }
+      ],
+      "links": [],
+      "name": "getBranches",
+      "params": [
+        {
+          "description": "ID подключенного Git-аккаунта",
+          "name": "accountId",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        },
+        {
+          "description": "Ссылка на репозиторий",
+          "name": "repoUrl",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultGetBranches"
+      }
+    },
+    {
+      "description": "Получение последних коммитов ветки",
+      "examples": [
+        {
+          "name": "exampleGetCommits",
+          "params": [
+            {
+              "$ref": "#/components/examples/intAccountId"
+            },
+            {
+              "$ref": "#/components/examples/stringRepoUrl"
+            },
+            {
+              "$ref": "#/components/examples/stringBranch"
+            }
+          ],
+          "result": {
+            "$ref": "#/components/examples/resultGetCommits"
+          }
+        }
+      ],
+      "links": [],
+      "name": "getCommits",
+      "params": [
+        {
+          "description": "ID подключенного Git-аккаунта",
+          "name": "accountId",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        },
+        {
+          "description": "Ссылка на репозиторий",
+          "name": "repoUrl",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Имя ветки",
+          "name": "branch",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultGetCommits"
+      }
+    },
+    {
+      "description": "Получение доступных платформ и их версий",
+      "examples": [
+        {
+          "name": "exampleGetAvailablePlatforms",
+          "params": [],
+          "result": {
+            "$ref": "#/components/examples/resultGetAvailablePlatforms"
+          }
+        }
+      ],
+      "links": [],
+      "name": "getAvailablePlatforms",
+      "params": [],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultGetAvailablePlatforms"
+      }
+    },
+    {
+      "description": "Создание приложения",
+      "examples": [
+        {
+          "name": "exampleCreateApp",
+          "params": [
+            {
+              "$ref": "#/components/examples/stringAppName"
+            },
+            {
+              "$ref": "#/components/examples/intAccountId"
+            },
+            {
+              "$ref": "#/components/examples/stringRepoUrl"
+            },
+            {
+              "$ref": "#/components/examples/stringBranch"
+            },
+            {
+              "$ref": "#/components/examples/stringCommitHash"
+            },
+            {
+              "$ref": "#/components/examples/stringType"
+            },
+            {
+              "$ref": "#/components/examples/stringVersion"
+            },
+            {
+              "$ref": "#/components/examples/stringBuildCmd"
+            },
+            {
+              "$ref": "#/components/examples/stringBuildDir"
+            },
+            {
+              "$ref": "#/components/examples/stringRunCmd"
+            },
+            {
+              "$ref": "#/components/examples/stringProjectDir"
+            },
+            {
+              "$ref": "#/components/examples/arrayEnv"
+            },
+            {
+              "$ref": "#/components/examples/boolScaleToZero"
+            },
+            {
+              "$ref": "#/components/examples/intMinReplicas"
+            },
+            {
+              "$ref": "#/components/examples/intMaxReplicas"
+            }
+          ],
+          "result": {
+            "$ref": "#/components/examples/resultCreateApp"
+          }
+        }
+      ],
+      "links": [
+        {
+          "description": "удаление приложения",
+          "method": "deleteApp",
+          "name": "deleteApp",
+          "params": {}
+        }
+      ],
+      "name": "createApp",
+      "params": [
+        {
+          "description": "Имя приложения",
+          "name": "name",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "ID подключенного Git-аккаунта",
+          "name": "accountId",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        },
+        {
+          "description": "Ссылка на репозиторий",
+          "name": "repoUrl",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Имя ветки",
+          "name": "branch",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Хеш коммита. latest или пустое значение включает автосборку по последнему коммиту",
+          "name": "commitHash",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Платформа (тип приложения) из getAvailablePlatforms",
+          "name": "type",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Версия платформы из getAvailablePlatforms (для static - latest)",
+          "name": "version",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Команда сборки",
+          "name": "buildCmd",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Директория сборки",
+          "name": "buildDir",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Команда запуска",
+          "name": "runCmd",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Директория проекта в репозитории",
+          "name": "projectDir",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Переменные окружения, массив элементов вида {name, value}",
+          "name": "env",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/Array"
+          }
+        },
+        {
+          "description": "Режим Scale to Zero (при включении minReplicas принудительно 0)",
+          "name": "scaleToZero",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/Boolean"
+          }
+        },
+        {
+          "description": "Минимальное количество реплик (по умолчанию 1)",
+          "name": "minReplicas",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        },
+        {
+          "description": "Максимальное количество реплик (по умолчанию 1, не больше 10)",
+          "name": "maxReplicas",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultCreateApp"
+      }
+    },
+    {
+      "description": "Изменение параметров приложения. Изменение рабочих настроек запускает пересборку",
+      "examples": [
+        {
+          "name": "exampleEditApp",
+          "params": [
+            {
+              "$ref": "#/components/examples/intProjectId"
+            },
+            {
+              "$ref": "#/components/examples/stringAppName"
+            },
+            {
+              "$ref": "#/components/examples/intAccountId"
+            },
+            {
+              "$ref": "#/components/examples/stringRepoUrl"
+            },
+            {
+              "$ref": "#/components/examples/stringBranch"
+            },
+            {
+              "$ref": "#/components/examples/stringCommitHash"
+            },
+            {
+              "$ref": "#/components/examples/stringType"
+            },
+            {
+              "$ref": "#/components/examples/stringVersion"
+            },
+            {
+              "$ref": "#/components/examples/stringBuildCmd"
+            },
+            {
+              "$ref": "#/components/examples/stringBuildDir"
+            },
+            {
+              "$ref": "#/components/examples/stringRunCmd"
+            },
+            {
+              "$ref": "#/components/examples/stringProjectDir"
+            },
+            {
+              "$ref": "#/components/examples/arrayEnv"
+            },
+            {
+              "$ref": "#/components/examples/boolScaleToZero"
+            },
+            {
+              "$ref": "#/components/examples/intMinReplicas"
+            },
+            {
+              "$ref": "#/components/examples/intMaxReplicas"
+            }
+          ],
+          "result": {
+            "$ref": "#/components/examples/resultIntegerOne"
+          }
+        }
+      ],
+      "links": [],
+      "name": "editApp",
+      "params": [
+        {
+          "description": "ID приложения",
+          "name": "projectId",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        },
+        {
+          "description": "Имя приложения",
+          "name": "name",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "ID подключенного Git-аккаунта",
+          "name": "accountId",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        },
+        {
+          "description": "Ссылка на репозиторий",
+          "name": "repoUrl",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Имя ветки",
+          "name": "branch",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Хеш коммита. latest или пустое значение включает автосборку по последнему коммиту",
+          "name": "commitHash",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Платформа (тип приложения) из getAvailablePlatforms",
+          "name": "type",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Версия платформы из getAvailablePlatforms (для static - latest)",
+          "name": "version",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Команда сборки",
+          "name": "buildCmd",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Директория сборки",
+          "name": "buildDir",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Команда запуска",
+          "name": "runCmd",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Директория проекта в репозитории",
+          "name": "projectDir",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Переменные окружения, массив элементов вида {name, value}",
+          "name": "env",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/Array"
+          }
+        },
+        {
+          "description": "Режим Scale to Zero. Не передан - настройка не меняется",
+          "name": "scaleToZero",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/Boolean"
+          }
+        },
+        {
+          "description": "Минимальное количество реплик. Не передан - настройка не меняется",
+          "name": "minReplicas",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        },
+        {
+          "description": "Максимальное количество реплик (не больше 10). Не передан - настройка не меняется",
+          "name": "maxReplicas",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultInt"
+      }
+    },
+    {
+      "description": "Получение списка приложений клиента",
+      "examples": [
+        {
+          "name": "exampleGetApps",
+          "params": [],
+          "result": {
+            "$ref": "#/components/examples/resultGetApps"
+          }
+        }
+      ],
+      "links": [],
+      "name": "getApps",
+      "params": [],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultGetApps"
+      }
+    },
+    {
+      "description": "Получение детальной информации о приложении",
+      "examples": [
+        {
+          "name": "exampleGetApp",
+          "params": [
+            {
+              "$ref": "#/components/examples/intProjectId"
+            }
+          ],
+          "result": {
+            "$ref": "#/components/examples/resultGetApp"
+          }
+        }
+      ],
+      "links": [],
+      "name": "getApp",
+      "params": [
+        {
+          "description": "ID приложения",
+          "name": "projectId",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultGetApp"
+      }
+    },
+    {
+      "description": "Запуск приложения",
+      "examples": [
+        {
+          "name": "exampleStartApp",
+          "params": [
+            {
+              "$ref": "#/components/examples/intProjectId"
+            }
+          ],
+          "result": {
+            "$ref": "#/components/examples/resultIntegerOne"
+          }
+        }
+      ],
+      "links": [],
+      "name": "startApp",
+      "params": [
+        {
+          "description": "ID приложения",
+          "name": "projectId",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultInt"
+      }
+    },
+    {
+      "description": "Остановка приложения",
+      "examples": [
+        {
+          "name": "exampleStopApp",
+          "params": [
+            {
+              "$ref": "#/components/examples/intProjectId"
+            }
+          ],
+          "result": {
+            "$ref": "#/components/examples/resultIntegerOne"
+          }
+        }
+      ],
+      "links": [],
+      "name": "stopApp",
+      "params": [
+        {
+          "description": "ID приложения",
+          "name": "projectId",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultInt"
+      }
+    },
+    {
+      "description": "Запуск ручной пересборки приложения",
+      "examples": [
+        {
+          "name": "exampleRebuildApp",
+          "params": [
+            {
+              "$ref": "#/components/examples/intProjectId"
+            },
+            {
+              "$ref": "#/components/examples/stringCommitHash"
+            }
+          ],
+          "result": {
+            "$ref": "#/components/examples/resultIntegerOne"
+          }
+        }
+      ],
+      "links": [],
+      "name": "rebuildApp",
+      "params": [
+        {
+          "description": "ID приложения",
+          "name": "projectId",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        },
+        {
+          "description": "Хеш коммита для сборки. Значение, отличное от latest, отключает автосборку",
+          "name": "commitHash",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultInt"
+      }
+    },
+    {
+      "description": "Удаление приложения",
+      "examples": [
+        {
+          "name": "exampleDeleteApp",
+          "params": [
+            {
+              "$ref": "#/components/examples/intProjectId"
+            }
+          ],
+          "result": {
+            "$ref": "#/components/examples/resultIntegerOne"
+          }
+        }
+      ],
+      "links": [],
+      "name": "deleteApp",
+      "params": [
+        {
+          "description": "ID приложения",
+          "name": "projectId",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultInt"
+      }
+    },
+    {
+      "description": "Получение истории сборок приложения",
+      "examples": [
+        {
+          "name": "exampleGetBuilds",
+          "params": [
+            {
+              "$ref": "#/components/examples/intProjectId"
+            }
+          ],
+          "result": {
+            "$ref": "#/components/examples/resultGetBuilds"
+          }
+        }
+      ],
+      "links": [],
+      "name": "getBuilds",
+      "params": [
+        {
+          "description": "ID приложения",
+          "name": "projectId",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultGetBuilds"
+      }
+    },
+    {
+      "description": "Получение логов сборки. Без buildId возвращаются логи последней сборки",
+      "examples": [
+        {
+          "name": "exampleGetBuildLogs",
+          "params": [
+            {
+              "$ref": "#/components/examples/intProjectId"
+            },
+            {
+              "$ref": "#/components/examples/intBuildId"
+            }
+          ],
+          "result": {
+            "$ref": "#/components/examples/resultGetBuildLogs"
+          }
+        }
+      ],
+      "links": [],
+      "name": "getBuildLogs",
+      "params": [
+        {
+          "description": "ID приложения",
+          "name": "projectId",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        },
+        {
+          "description": "ID сборки",
+          "name": "buildId",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultGetBuildLogs"
+      }
+    },
+    {
+      "description": "Получение файла с логами сборки. Содержимое файла закодировано в base64",
+      "examples": [
+        {
+          "name": "exampleDownloadBuildLogs",
+          "params": [
+            {
+              "$ref": "#/components/examples/intProjectId"
+            },
+            {
+              "$ref": "#/components/examples/intBuildId"
+            }
+          ],
+          "result": {
+            "$ref": "#/components/examples/resultDownloadBuildLogs"
+          }
+        }
+      ],
+      "links": [],
+      "name": "downloadBuildLogs",
+      "params": [
+        {
+          "description": "ID приложения",
+          "name": "projectId",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        },
+        {
+          "description": "ID сборки",
+          "name": "buildId",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultDownloadLogs"
+      }
+    },
+    {
+      "description": "Получение логов работы приложения",
+      "examples": [
+        {
+          "name": "exampleGetAppLogs",
+          "params": [
+            {
+              "$ref": "#/components/examples/intProjectId"
+            },
+            {
+              "$ref": "#/components/examples/intLinesCount"
+            }
+          ],
+          "result": {
+            "$ref": "#/components/examples/resultGetAppLogs"
+          }
+        }
+      ],
+      "links": [],
+      "name": "getAppLogs",
+      "params": [
+        {
+          "description": "ID приложения",
+          "name": "projectId",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        },
+        {
+          "description": "Количество строк логов (по умолчанию 1000)",
+          "name": "linesCount",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultGetAppLogs"
+      }
+    },
+    {
+      "description": "Получение файла с логами работы приложения. Содержимое файла закодировано в base64",
+      "examples": [
+        {
+          "name": "exampleDownloadAppLogs",
+          "params": [
+            {
+              "$ref": "#/components/examples/intProjectId"
+            }
+          ],
+          "result": {
+            "$ref": "#/components/examples/resultDownloadAppLogs"
+          }
+        }
+      ],
+      "links": [],
+      "name": "downloadAppLogs",
+      "params": [
+        {
+          "description": "ID приложения",
+          "name": "projectId",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultDownloadLogs"
+      }
+    }
+  ],
+  "openrpc": "1.0.0-rc1",
+  "servers": [
+    {
+      "description": "Объект управления Serverless-приложениями и подключенными Git-аккаунтами",
+      "name": "Serverless",
+      "summary": "Работа с Serverless-приложениями",
+      "url": "https://api.sweb.ru/serverless"
+    }
+  ]
+}
