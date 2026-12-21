@@ -30,6 +30,10 @@
         "summary": "birthdate",
         "value": "1990-01-01"
       },
+      "confirmThirdPartyConsent": {
+        "name": "confirmThirdPartyConsent",
+        "value": true
+      },
       "createFizIpInn": {
         "description": "ИНН",
         "name": "inn",
@@ -376,6 +380,9 @@
             },
             {
               "$ref": "#/components/examples/createFizIpid"
+            },
+            {
+              "$ref": "#/components/examples/confirmThirdPartyConsent"
             }
           ],
           "result": {
@@ -496,6 +503,14 @@
           "schema": {
             "$ref": "#/components/schemas/String"
           }
+        },
+        {
+          "description": "Подтверждение согласия на обработку персональных данных третьего лица",
+          "name": "confirmThirdPartyConsent",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/Boolean"
+          }
         }
       ],
       "result": {
@@ -558,6 +573,9 @@
             },
             {
               "$ref": "#/components/examples/persName"
+            },
+            {
+              "$ref": "#/components/examples/confirmThirdPartyConsent"
             }
           ],
           "result": {
@@ -693,6 +711,14 @@
           "required": true,
           "schema": {
             "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Подтверждение согласия на обработку персональных данных третьего лица",
+          "name": "confirmThirdPartyConsent",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/Boolean"
           }
         }
       ],
