@@ -1,0 +1,503 @@
+{
+  "components": {
+    "contentDescriptors": {
+      "resultCreateStorage": {
+        "description": "'code' int Код\n\n'message' string Сообщение\n\n'data' array Данные",
+        "name": "resultCreateStorage",
+        "schema": {
+          "type": "object"
+        }
+      },
+      "resultGetAvailableConfig": {
+        "description": "'isActiveTestPeriod' bool Активен ли тестовый период\n\n'testPeriodEndDate' string|null Дата окончания тестового периода\n\n'testPeriodInfo' array Данные для активации тестового периода:\n\n'phone' array Телефон из реквизитов аккаунта:\n\n'number' string Номер телефона\n\n'used' bool Использовался ли номер для активации тестового периода\n\n'verified' bool Подтвержден ли номер по SMS\n\n'rus' bool Российский номер\n\n'service' array Доступность тестового периода:\n\n'available' bool Доступен ли тестовый период на аккаунте\n\n'used' bool Тестовый период уже использован\n\n'isSoldOut' bool Заказ хранилища временно недоступен",
+        "name": "resultGetAvailableConfig",
+        "schema": {
+          "type": "object"
+        }
+      },
+      "resultGetStatistics": {
+        "description": "'daily_usage' array Стоимость по дням, ключ - дата в формате DD.MM.YYYY\n\n'total_usage' float Суммарная стоимость за период",
+        "name": "resultGetStatistics",
+        "schema": {
+          "type": "object"
+        }
+      },
+      "resultIndex": {
+        "description": "'storage' array Хранилище:\n\n'plan_id' int ID тарифного плана\n\n'status' string Статус услуги\n\n'volume' int Заказанный объем хранилища (ГБ)\n\n'max_volume' int Максимальный объем для тарифного плана (ГБ)\n\n'block_ui' bool Управление заблокировано\n\n'used' float Занятый объем (ГБ)\n\n'price' int Стоимость в месяц\n\n'price_per_hour' float Стоимость в час\n\n'end_date' string Дата удаления заблокированного хранилища\n\n'is_test' int Тестовый период (1 - активен)\n\n'is_new' bool Новая услуга\n\n'buckets' array Бакеты:\n\n'id' int ID бакета\n\n'service_id' int ID услуги\n\n'name' string Имя бакета\n\n'quota' int Квота бакета (ГБ), -1 - без ограничения\n\n'used' float Занятый объем (ГБ)\n\n'objects' int Количество объектов\n\n'access' string Тип доступа (public / private)\n\n'ts_create' string Дата создания\n\n'ts_delete' string|null Дата удаления",
+        "name": "resultIndex",
+        "schema": {
+          "type": "object"
+        }
+      },
+      "resultInt": {
+        "description": "1 - при успешном выполнении операции",
+        "name": "resultInt",
+        "schema": {
+          "type": "integer"
+        }
+      },
+      "resultListBuckets": {
+        "description": "Массив бакетов, каждый бакет содержит массив значений:\n\n'id' int ID бакета\n\n'name' string Имя бакета\n\n'quota' int Квота бакета (ГБ), -1 - без ограничения\n\n'used' float Занятый объем (ГБ)\n\n'objects' int Количество объектов\n\n'access' string Тип доступа (public / private)",
+        "name": "resultListBuckets",
+        "schema": {
+          "type": "array"
+        }
+      }
+    },
+    "examples": {
+      "arrayKeys": {
+        "description": "Массив ключей (имен) объектов",
+        "name": "keys",
+        "summary": "keys",
+        "value": [
+          "images/logo.png",
+          "backup/dump.sql"
+        ]
+      },
+      "boolStartTestPeriod": {
+        "description": "Начать тестовый период",
+        "name": "startTestPeriod",
+        "summary": "startTestPeriod",
+        "value": false
+      },
+      "intPlanId": {
+        "description": "ID тарифного плана",
+        "name": "planId",
+        "summary": "planId",
+        "value": 4467
+      },
+      "intQuota": {
+        "description": "Квота бакета (ГБ), -1 - без ограничения",
+        "name": "quota",
+        "summary": "quota",
+        "value": 10
+      },
+      "intVolume": {
+        "description": "Объем хранилища (ГБ)",
+        "name": "volume",
+        "summary": "volume",
+        "value": 50
+      },
+      "resultCreateStorage": {
+        "description": "'code' int Код\n\n'message' string Сообщение\n\n'data' array Данные",
+        "name": "resultCreateStorage",
+        "summary": "создание хранилища",
+        "value": {
+          "extendedResult": {
+            "code": 1,
+            "data": [],
+            "message": "Создание хранилища S3 запущено"
+          }
+        }
+      },
+      "resultGetAvailableConfig": {
+        "description": "'isActiveTestPeriod' bool Активен ли тестовый период\n\n'testPeriodEndDate' string|null Дата окончания тестового периода\n\n'testPeriodInfo' array Данные для активации тестового периода\n\n'isSoldOut' bool Заказ хранилища временно недоступен",
+        "name": "resultGetAvailableConfig",
+        "summary": "данные для страницы создания хранилища",
+        "value": {
+          "isActiveTestPeriod": false,
+          "isSoldOut": false,
+          "testPeriodEndDate": "21.10.2026",
+          "testPeriodInfo": {
+            "phone": {
+              "number": "+7 900 1234567",
+              "rus": true,
+              "used": false,
+              "verified": true
+            },
+            "service": {
+              "available": true,
+              "used": false
+            }
+          }
+        }
+      },
+      "resultGetStatistics": {
+        "description": "'daily_usage' array Стоимость по дням\n\n'total_usage' float Суммарная стоимость за период",
+        "name": "resultGetStatistics",
+        "summary": "статистика списаний",
+        "value": {
+          "daily_usage": {
+            "18.11.2026": 1.93,
+            "19.11.2026": 1.93,
+            "20.11.2026": 2.11
+          },
+          "total_usage": 5.97
+        }
+      },
+      "resultIndex": {
+        "description": "'storage' array Хранилище\n\n'buckets' array Бакеты",
+        "name": "resultIndex",
+        "summary": "информация о хранилище и бакетах",
+        "value": {
+          "buckets": [
+            {
+              "access": "private",
+              "id": "101",
+              "name": "test-bucket",
+              "objects": 42,
+              "quota": 10,
+              "service_id": "12345",
+              "ts_create": "2026-03-10 12:30:15",
+              "ts_delete": null,
+              "used": 1.25
+            }
+          ],
+          "storage": {
+            "block_ui": false,
+            "end_date": "",
+            "is_new": false,
+            "is_test": 0,
+            "max_volume": 500,
+            "plan_id": 4467,
+            "price": 58,
+            "price_per_hour": 0.08,
+            "status": "active",
+            "used": 2.35,
+            "volume": 50
+          }
+        }
+      },
+      "resultIntegerOne": {
+        "description": "ответ при успешно выполненной операции",
+        "name": "one",
+        "summary": "успех",
+        "value": 1
+      },
+      "resultListBuckets": {
+        "description": "'id' int ID бакета\n\n'name' string Имя бакета\n\n'quota' int Квота бакета (ГБ)\n\n'used' float Занятый объем (ГБ)\n\n'objects' int Количество объектов\n\n'access' string Тип доступа",
+        "name": "resultListBuckets",
+        "summary": "список бакетов",
+        "value": [
+          {
+            "access": "private",
+            "id": "101",
+            "name": "test-bucket",
+            "objects": 42,
+            "quota": 10,
+            "used": 1.25
+          },
+          {
+            "access": "public",
+            "id": "102",
+            "name": "public-files",
+            "objects": 8,
+            "quota": -1,
+            "used": 1.1
+          }
+        ]
+      },
+      "stringAccess": {
+        "description": "Тип доступа: public или private",
+        "name": "access",
+        "summary": "access",
+        "value": "private"
+      },
+      "stringBucketName": {
+        "description": "Имя бакета",
+        "name": "bucketName",
+        "summary": "bucketName",
+        "value": "test-bucket"
+      },
+      "stringNewBucketName": {
+        "description": "Имя бакета",
+        "name": "name",
+        "summary": "name",
+        "value": "test-bucket"
+      }
+    },
+    "schemas": {
+      "Array": {
+        "type": "array"
+      },
+      "Boolean": {
+        "type": "boolean"
+      },
+      "Integer": {
+        "type": "integer"
+      },
+      "Object": {
+        "type": "object"
+      },
+      "String": {
+        "type": "string"
+      }
+    }
+  },
+  "info": {
+    "description": "Документация по API Spaceweb",
+    "title": "API Spaceweb",
+    "version": "1.232"
+  },
+  "methods": [
+    {
+      "description": "Общая информация о хранилище и бакетах. Если хранилище не создано, возвращается пустой массив",
+      "examples": [
+        {
+          "name": "exampleIndex",
+          "params": [],
+          "result": {
+            "$ref": "#/components/examples/resultIndex"
+          }
+        }
+      ],
+      "links": [],
+      "name": "index",
+      "params": [],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultIndex"
+      }
+    },
+    {
+      "description": "Получение данных для страницы создания хранилища",
+      "examples": [
+        {
+          "name": "exampleGetAvailableConfig",
+          "params": [],
+          "result": {
+            "$ref": "#/components/examples/resultGetAvailableConfig"
+          }
+        }
+      ],
+      "links": [],
+      "name": "getAvailableConfig",
+      "params": [],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultGetAvailableConfig"
+      }
+    },
+    {
+      "description": "Создание хранилища",
+      "examples": [
+        {
+          "name": "exampleCreateStorage",
+          "params": [
+            {
+              "$ref": "#/components/examples/intPlanId"
+            },
+            {
+              "$ref": "#/components/examples/intVolume"
+            },
+            {
+              "$ref": "#/components/examples/boolStartTestPeriod"
+            }
+          ],
+          "result": {
+            "$ref": "#/components/examples/resultCreateStorage"
+          }
+        }
+      ],
+      "links": [],
+      "name": "createStorage",
+      "params": [
+        {
+          "description": "ID тарифного плана",
+          "name": "planId",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        },
+        {
+          "description": "Объем хранилища (ГБ)",
+          "name": "volume",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        },
+        {
+          "description": "Начать тестовый период",
+          "name": "startTestPeriod",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/Boolean"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultCreateStorage"
+      }
+    },
+    {
+      "description": "Получение статистики списаний по хранилищу за последние 30 дней",
+      "examples": [
+        {
+          "name": "exampleGetStatistics",
+          "params": [],
+          "result": {
+            "$ref": "#/components/examples/resultGetStatistics"
+          }
+        }
+      ],
+      "links": [],
+      "name": "getStatistics",
+      "params": [],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultGetStatistics"
+      }
+    },
+    {
+      "description": "Создание бакета",
+      "examples": [
+        {
+          "name": "exampleCreateBucket",
+          "params": [
+            {
+              "$ref": "#/components/examples/stringNewBucketName"
+            },
+            {
+              "$ref": "#/components/examples/intQuota"
+            },
+            {
+              "$ref": "#/components/examples/stringAccess"
+            }
+          ],
+          "result": {
+            "$ref": "#/components/examples/resultIntegerOne"
+          }
+        }
+      ],
+      "links": [
+        {
+          "description": "удаление бакета",
+          "method": "deleteBucket",
+          "name": "deleteBucket",
+          "params": {
+            "bucketName": "$params.name"
+          }
+        }
+      ],
+      "name": "createBucket",
+      "params": [
+        {
+          "description": "Имя бакета",
+          "name": "name",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Квота бакета (ГБ), -1 - без ограничения",
+          "name": "quota",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Integer"
+          }
+        },
+        {
+          "description": "Тип доступа: public или private (по умолчанию private)",
+          "name": "access",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultInt"
+      }
+    },
+    {
+      "description": "Получение информации о всех бакетах хранилища",
+      "examples": [
+        {
+          "name": "exampleListBuckets",
+          "params": [],
+          "result": {
+            "$ref": "#/components/examples/resultListBuckets"
+          }
+        }
+      ],
+      "links": [],
+      "name": "listBuckets",
+      "params": [],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultListBuckets"
+      }
+    },
+    {
+      "description": "Удаление бакета",
+      "examples": [
+        {
+          "name": "exampleDeleteBucket",
+          "params": [
+            {
+              "$ref": "#/components/examples/stringBucketName"
+            }
+          ],
+          "result": {
+            "$ref": "#/components/examples/resultIntegerOne"
+          }
+        }
+      ],
+      "links": [],
+      "name": "deleteBucket",
+      "params": [
+        {
+          "description": "Имя бакета",
+          "name": "bucketName",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultInt"
+      }
+    },
+    {
+      "description": "Удаление одного или нескольких объектов из бакета",
+      "examples": [
+        {
+          "name": "exampleDeleteObjects",
+          "params": [
+            {
+              "$ref": "#/components/examples/stringBucketName"
+            },
+            {
+              "$ref": "#/components/examples/arrayKeys"
+            }
+          ],
+          "result": {
+            "$ref": "#/components/examples/resultIntegerOne"
+          }
+        }
+      ],
+      "links": [],
+      "name": "deleteObjects",
+      "params": [
+        {
+          "description": "Имя бакета",
+          "name": "bucketName",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/String"
+          }
+        },
+        {
+          "description": "Массив ключей (имен) объектов",
+          "name": "keys",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/Array"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/resultInt"
+      }
+    }
+  ],
+  "openrpc": "1.0.0-rc1",
+  "servers": [
+    {
+      "description": "Объект управления S3-хранилищем и бакетами",
+      "name": "S3",
+      "summary": "Работа с S3-хранилищем",
+      "url": "https://api.sweb.ru/s3"
+    }
+  ]
+}
